@@ -22,75 +22,6 @@
       </div>
     </section>
 
-    <!-- 技能部分 -->
-    <section id="skills" class="section" ref="skillSectionRef">
-      <div class="section-header">
-        <h2 class="section-title">{{ content.skills.title }}</h2>
-      </div>
-      <div class="skills-grid">
-        <div v-for="(skill, index) in content.skills.items" :key="skill.id" class="skill-item">
-          <div class="skill-number">00{{ index + 1 }}</div>
-          <h3 class="skill-name">{{ skill.name }}</h3>
-          <p class="skill-desc">{{ skill.description }}</p>
-          <div class="skill-level">
-            <div class="skill-bar">
-              <div 
-                class="skill-progress" 
-                :class="{ 'animate': isSkillsVisible }"
-                :style="{ '--progress-width': skill.level + '%' }"
-              ></div>
-            </div>
-            <span class="skill-percent">{{ skill.level }}%</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 网站项目部分 -->
-    <section id="websites" class="section">
-      <div class="section-header">
-        <h2 class="section-title">{{ content.websites.title }}</h2>
-      </div>
-      <div class="grid">
-        <a
-          v-for="(site, index) in content.websites.items"
-          :key="site.id"
-          :href="site.link"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="card"
-        >
-          <div class="card-meta">00{{ index + 1 }} / {{ site.status }}</div>
-          <h3 class="card-title">{{ site.title }}</h3>
-          <p class="card-desc">{{ site.description }}</p>
-        </a>
-      </div>
-    </section>
-
-    <!-- 时间线部分 -->
-    <section id="timeline" class="section">
-      <div class="section-header">
-        <h2 class="section-title">{{ content.timeline.title }}</h2>
-      </div>
-      <div class="timeline-container">
-        <div 
-          v-for="(item, index) in content.timeline.items" 
-          :key="item.id" 
-          class="timeline-item"
-          :class="{ 'timeline-item-right': index % 2 === 0 }"
-        >
-          <div class="timeline-marker">
-            <div class="timeline-number">{{ String(index + 1).padStart(2, '0') }}</div>
-          </div>
-          <div class="timeline-content">
-            <div class="timeline-age">{{ item.age }}</div>
-            <h3 class="timeline-event">{{ item.event }}</h3>
-            <p class="timeline-desc">{{ item.description }}</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- 项目部分 -->
     <section id="projects" class="section">
       <div class="section-header">
@@ -133,9 +64,6 @@
       </div>
     </section>
 
-    <!-- 设备部分 -->
-    <DeviceContent />
-
     <!-- 团队部分 -->
     <section id="team" class="section" ref="teamSectionRef">
       <div class="section-header">
@@ -143,17 +71,11 @@
       </div>
       <div class="about-content">
         <div class="team-logo" :class="{ 'animate': isTeamVisible }">
-          <a href="https://taten.xyz/" target="_blank" rel="noopener noreferrer" class="team-logo-link">
+          <a href="https://taten.org/" target="_blank" rel="noopener noreferrer" class="team-logo-link">
             <img :src="getPublicPath(content.team.logo)" :alt="content.team.title" loading="lazy" />
           </a>
         </div>
         <p class="about-text" v-html="content.team.text"></p>
-        <div class="stats-grid">
-          <div v-for="(stat, index) in content.team.stats" :key="index" class="stat-item">
-            <div class="stat-number">{{ stat.number }}</div>
-            <div class="stat-label">{{ stat.label }}</div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -214,7 +136,6 @@ import { currentLanguage, getPublicPath, useLocaleContent } from '../locales';
 import { extractRepoInfo, fetchRepoInfo } from '../api/github.js';
 import { friends } from '../data/friends.js';
 import GiscusComments from './GiscusComments.vue';
-import DeviceContent from './DeviceContent.vue';
 
 const { content } = useLocaleContent();
 
@@ -236,10 +157,6 @@ const typeWriter = () => {
 
   typeNextChar();
 };
-
-// 技能进度条动画
-const skillSectionRef = ref(null);
-const isSkillsVisible = ref(false);
 
 // TATEN logo 动画
 const teamSectionRef = ref(null);
@@ -288,21 +205,6 @@ watch(currentLanguage, () => {
   typeWriter();
 }, { immediate: true });
 
-const checkSkillsVisibility = () => {
-  if (skillSectionRef.value) {
-    const rect = skillSectionRef.value.getBoundingClientRect();
-    const windowHeight = window.innerHeight;
-    const isVisible = rect.top < windowHeight * 0.8 && rect.bottom > 0;
-
-    if (isVisible && !isSkillsVisible.value) {
-      isSkillsVisible.value = true;
-      // 移除事件监听器，避免不必要的检查
-      window.removeEventListener('scroll', checkSkillsVisibility);
-      window.removeEventListener('resize', checkSkillsVisibility);
-    }
-  }
-};
-
 const checkTeamVisibility = () => {
   if (teamSectionRef.value) {
     const rect = teamSectionRef.value.getBoundingClientRect();
@@ -332,21 +234,16 @@ const getProjectDescription = (project) => {
 };
 
 onMounted(() => {
-  window.addEventListener('scroll', checkSkillsVisibility);
-  window.addEventListener('resize', checkSkillsVisibility);
   window.addEventListener('scroll', checkTeamVisibility);
   window.addEventListener('resize', checkTeamVisibility);
 
   startGithubRefreshTimer();
 
-  setTimeout(checkSkillsVisibility, 100);
   setTimeout(checkTeamVisibility, 100);
 });
 
 onUnmounted(() => {
   stopGithubRefreshTimer();
-  window.removeEventListener('scroll', checkSkillsVisibility);
-  window.removeEventListener('resize', checkSkillsVisibility);
   window.removeEventListener('scroll', checkTeamVisibility);
   window.removeEventListener('resize', checkTeamVisibility);
 });
@@ -466,7 +363,7 @@ onUnmounted(() => {
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--pad-md);
 }
 
@@ -487,82 +384,6 @@ onUnmounted(() => {
   font-size: 10px;
   color: var(--accent);
   letter-spacing: 2px;
-  font-family: var(--font-family-heading);
-}
-
-/* 技能部分样式 */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.skill-item {
-  padding: var(--pad-lg);
-  border-right: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
-}
-
-.skill-item:nth-child(even) {
-  border-right: none;
-}
-
-.skill-number {
-  font-size: 10px;
-  color: var(--accent);
-  font-weight: bold;
-  margin-bottom: var(--pad-sm);
-}
-
-.skill-name {
-  font-size: 18px;
-  font-weight: 800;
-  margin-bottom: var(--pad-xs);
-  font-family: var(--font-family-heading);
-}
-
-.skill-desc {
-  font-size: 14px;
-  color: var(--text-sub);
-  margin-bottom: var(--pad-md);
-  font-family: var(--font-family-heading);
-}
-
-.skill-level {
-  display: flex;
-  align-items: center;
-  gap: var(--pad-sm);
-}
-
-.skill-bar {
-  flex: 1;
-  height: 2px;
-  background: var(--border-color);
-}
-
-.skill-progress {
-  height: 100%;
-  background: var(--accent);
-  width: 0;
-}
-
-.skill-progress.animate {
-  animation: progressAnimation 1.5s ease-out forwards;
-}
-
-@keyframes progressAnimation {
-  from {
-    width: 0;
-  }
-  to {
-    width: var(--progress-width, 100%);
-  }
-}
-
-.skill-percent {
-  font-size: 10px;
-  color: var(--accent);
-  font-weight: bold;
-  min-width: 40px;
   font-family: var(--font-family-heading);
 }
 
@@ -690,95 +511,6 @@ onUnmounted(() => {
   flex: 1;
 }
 
-/* 时间线部分样式 */
-.timeline-container {
-  padding: var(--pad-lg);
-  position: relative;
-}
-
-.timeline-container::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--border-color);
-  transform: translateX(-50%);
-}
-
-.timeline-item {
-  position: relative;
-  margin-bottom: var(--pad-xl);
-  display: flex;
-  align-items: flex-start;
-}
-
-.timeline-item-right {
-  flex-direction: row-reverse;
-}
-
-.timeline-marker {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  transform: translateX(-50%);
-  z-index: 1;
-}
-
-.timeline-number {
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--bg);
-  border: 1px solid var(--border-color);
-  font-size: 12px;
-  font-weight: bold;
-  color: var(--accent);
-  font-family: var(--font-family-heading);
-}
-
-.timeline-content {
-  width: calc(50% - 40px);
-  padding: var(--pad-md);
-  border: 1px solid var(--border-color);
-  background: var(--bg);
-}
-
-.timeline-item:nth-child(odd) .timeline-content {
-  margin-left: auto;
-  margin-right: 20px;
-}
-
-.timeline-item:nth-child(even) .timeline-content {
-  margin-right: auto;
-  margin-left: 20px;
-}
-
-.timeline-age {
-  font-size: 10px;
-  color: var(--accent);
-  font-weight: bold;
-  margin-bottom: var(--pad-xs);
-  font-family: var(--font-family-heading);
-}
-
-.timeline-event {
-  font-size: 18px;
-  font-weight: 800;
-  margin-bottom: var(--pad-xs);
-  font-family: var(--font-family-heading);
-}
-
-.timeline-desc {
-  font-size: 14px;
-  color: var(--text-sub);
-  line-height: 1.6;
-  font-family: var(--font-family-heading);
-}
-
 /* 主内容区 */
 .content {
   flex: 1;
@@ -793,29 +525,6 @@ onUnmounted(() => {
 
   .grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .skills-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .skill-item:nth-child(even) {
-    border-right: 1px solid var(--border-color);
-  }
-  
-  /* 时间线响应式 */
-  .timeline-container::before {
-    left: 30px;
-  }
-  
-  .timeline-marker {
-    left: 30px;
-  }
-  
-  .timeline-content {
-    width: calc(100% - 80px);
-    margin-left: 60px !important;
-    margin-right: 0 !important;
   }
 }
 
@@ -835,33 +544,6 @@ onUnmounted(() => {
   .stats-grid {
     grid-template-columns: 1fr;
   }
-
-  .skills-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .skill-item:nth-child(even) {
-    border-right: none;
-  }
-  
-  /* 时间线响应式 */
-  .timeline-container {
-    padding: var(--pad-md);
-  }
-  
-  .timeline-content {
-    width: calc(100% - 60px);
-    margin-left: 50px !important;
-    padding: var(--pad-sm);
-  }
-  
-  .timeline-event {
-    font-size: 16px;
-  }
-  
-  .timeline-desc {
-    font-size: 13px;
-  }
 }
 
 @media (max-width: 480px) {
@@ -879,39 +561,6 @@ onUnmounted(() => {
 
   .stat-number {
     font-size: 24px;
-  }
-
-  .skill-name {
-    font-size: 16px;
-  }
-  
-  /* 时间线响应式 */
-  .timeline-container::before {
-    left: 20px;
-  }
-  
-  .timeline-marker {
-    left: 20px;
-  }
-  
-  .timeline-content {
-    width: calc(100% - 50px);
-    margin-left: 40px !important;
-    padding: var(--pad-xs);
-  }
-  
-  .timeline-number {
-    width: 30px;
-    height: 30px;
-    font-size: 10px;
-  }
-  
-  .timeline-event {
-    font-size: 14px;
-  }
-  
-  .timeline-desc {
-    font-size: 12px;
   }
 }
 </style>

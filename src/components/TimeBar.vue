@@ -19,10 +19,6 @@
           </div>
         </div>
       </div>
-      <button class="theme-toggle" @click="toggleTheme" aria-label="Toggle theme">
-        <i class="fa-solid fa-sun" v-if="isDarkMode"></i>
-        <i class="fa-solid fa-moon" v-else></i>
-      </button>
     </div>
   </header>
 </template>
@@ -34,15 +30,6 @@ import { languages, setLanguage, currentLanguage, getPublicPath } from '../local
 // 时间显示
 const currentTime = ref('');
 let timer = null;
-
-// 主题切换
-const isDarkMode = ref(false);
-
-const toggleTheme = () => {
-  isDarkMode.value = !isDarkMode.value;
-  document.documentElement.setAttribute('data-theme', isDarkMode.value ? 'dark' : 'light');
-  localStorage.setItem('theme', isDarkMode.value ? 'dark' : 'light');
-};
 
 // 语言切换
 const isDropdownOpen = ref(false);
@@ -80,18 +67,6 @@ const updateTime = () => {
 onMounted(() => {
   updateTime();
   timer = setInterval(updateTime, 1000);
-
-  // 初始化主题
-  const savedTheme = localStorage.getItem('theme');
-  if (savedTheme) {
-    isDarkMode.value = savedTheme === 'dark';
-    document.documentElement.setAttribute('data-theme', savedTheme);
-  } else {
-    // 默认使用浅色主题
-    isDarkMode.value = false;
-    document.documentElement.setAttribute('data-theme', 'light');
-    localStorage.setItem('theme', 'light');
-  }
 
   // 添加点击外部关闭下拉菜单的事件监听
   document.addEventListener('click', handleClickOutside);
@@ -179,20 +154,6 @@ onUnmounted(() => {
   width: 16px;
   height: 16px;
   vertical-align: middle;
-}
-
-.theme-toggle {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 4px 8px;
-  font-size: 14px;
-  color: var(--text-main);
-  transition: opacity 0.2s ease;
-}
-
-.theme-toggle:hover {
-  opacity: 0.7;
 }
 
 .time-display {

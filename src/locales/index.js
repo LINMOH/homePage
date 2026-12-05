@@ -1,18 +1,15 @@
 import { ref, computed } from 'vue'
 import zhCN from './zh-CN'
 import enUS from './en-US'
-import jaJP from './ja-JP'
 
 export const languages = [
   { code: 'zh', name: '简体中文', flag: '/flags/china.png', shortCode: 'ZH' },
-  { code: 'en', name: 'English', flag: '/flags/usa.png', shortCode: 'EN' },
-  { code: 'jp', name: '日本語', flag: '/flags/japan.png', shortCode: 'JP' }
+  { code: 'en', name: 'English', flag: '/flags/usa.png', shortCode: 'EN' }
 ]
 
 const messages = {
   'zh': zhCN,
-  'en': enUS,
-  'jp': jaJP
+  'en': enUS
 }
 
 const currentLanguage = ref(localStorage.getItem('language') || 'en')
@@ -55,7 +52,6 @@ export function useLocaleContent() {
   const content = computed(() => {
     const lang = currentLanguage.value
     if (lang === 'zh') return zhCN
-    if (lang === 'jp') return jaJP
     return enUS
   })
 

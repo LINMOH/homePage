@@ -1,6 +1,5 @@
 <template>
   <footer class="footer">
-    <span>{{ content.footer.location }}</span>
     <span class="copyright accent-text">© {{ content.footer.copyrightStartYear }}–{{ currentYear }} Lin Mohan</span>
   </footer>
 </template>

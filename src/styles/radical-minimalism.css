@@ -74,30 +74,8 @@
   unicode-range: U+3000-303F, U+3040-309F, U+30A0-30FF, U+31F0-31FF, U+3200-32FF, U+3300-33FF, U+FF00-FFEF, U+4E00-9FFF, U+3400-4DBF, U+20000-2A6DF, U+2A700-2B73F, U+2B740-2B81F, U+2B820-2CEAF, U+F900-FAFF, U+2F800-2FA1F;
 }
 
-/* 暗色主题：黑不是装饰，是介质 */
-[data-theme="dark"] {
-  /* 背景系统：非纯黑，保留最小层次 */
-  --bg: #0A0A0A;              /* 主背景：深物理黑 */
-  --bg-elevated: #111111;     /* 结构层 / 卡片 */
-  /* 文字系统：避免刺眼纯白 */
-  --text-main: #EDEDED;       /* 主文字 */
-  --text-sub: #9A9A9A;        /* 次要说明 */
-  --text-muted: #666666;      /* 辅助 / 注释 */
-  /* 线条系统：发丝线在暗色下更克制 */
-  --border-color: #262626;    /* 结构分割线 */
-  /* 唯一强调色：冷静、理性、不发光 */
-  --accent: rgb(93, 120, 201);          /* 冷调克莱因蓝 */
-  /* 状态色（可选，但很有用） */
-  --accent-hover: #3A6BFF;
-  --danger: #C63636;
-  --success: #3FA36C;
-  /* 滚动条颜色 */
-  --scrollbar-thumb: #444444;
-  --scrollbar-thumb-hover: var(--accent);
-}
-
 /* 亮色主题 */
-[data-theme="light"] {
+:root {
   /* 背景色 - 仅纯白 */
   --bg: #FFFFFF;
 
@@ -131,17 +109,6 @@ h1, h2, h3, h4, h5, h6, p, ul, ol, li, button, input, textarea, select,
 .btn, .post-tag, .post-tag-large, .log-state, .back-btn, .retry-btn,
 .dropdown-trigger, .dropdown-menu, .dropdown-item, .team-logo-link img {
   border-radius: 0 !important;
-}
-
-/* 主题切换平滑过渡 - 仅对受主题影响的顶层元素应用 */
-[data-theme] {
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-theme] {
-    transition: none;
-  }
 }
 
 /* 铁律 3: 严苛的色彩限制 */

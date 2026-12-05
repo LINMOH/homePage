@@ -11,7 +11,7 @@ export const friends = [
     id: 'friend-2',
     name: 'Yaten',
     avatar: 'https://s1.imagehub.cc/images/2025/05/30/55439681d8b3c2d988638c133e160a56.jpg',
-    link: 'https://yaten.xyz/',
+    link: 'https://yaten.top/',
     status: 'ACTIVE'
   },
   {

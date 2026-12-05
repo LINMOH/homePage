@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import HomeContent from '../components/HomeContent.vue';
-import LogContent from '../components/LogContent.vue';
 import BlogContent from '../components/BlogContent.vue';
 import BlogDetail from '../components/BlogDetail.vue';
 import NotFound from '../components/NotFound.vue';
@@ -10,11 +9,6 @@ const routes = [
     path: '/',
     name: 'home',
     component: HomeContent
-  },
-  {
-    path: '/log',
-    name: 'log',
-    component: LogContent
   },
   {
     path: '/blog',

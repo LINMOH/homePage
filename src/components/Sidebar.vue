@@ -20,10 +20,6 @@
         </button>
       </nav>
 
-      <div class="sidebar-footer">
-        <p class="location">{{ content.sidebar.location }}</p>
-        <p class="bio">{{ content.sidebar.bio }}</p>
-      </div>
     </div>
   </aside>
 </template>
@@ -34,7 +30,6 @@ import { useRoute, useRouter } from 'vue-router';
 import { currentLanguage, getPublicPath } from '../locales';
 import zhCN from '../locales/zh-CN.js';
 import enUS from '../locales/en-US.js';
-import jaJP from '../locales/ja-JP.js';
 
 const route = useRoute();
 const router = useRouter();
@@ -42,7 +37,6 @@ const router = useRouter();
 const content = computed(() => {
   const lang = currentLanguage.value;
   if (lang === 'zh') return zhCN;
-  if (lang === 'jp') return jaJP;
   return enUS;
 });
 
@@ -52,20 +46,13 @@ const navItems = computed(() => {
   const navContent = content.value.sidebar.navigation || {};
   return [
     { id: 'home', label: navContent.home || 'Home' },
-    { id: 'log', label: navContent.log || 'Log' },
-    { id: 'blog', label: navContent.blog || 'Blog' },
-    { id: 'cv', label: navContent.cv || 'CV' }
+    { id: 'blog', label: navContent.blog || 'Blog' }
   ];
 });
 
 const switchPage = (pageId) => {
   if (pageId === 'blog') {
     window.open('https://linmohan.fun/', '_blank');
-    return;
-  }
-
-  if (pageId === 'cv') {
-    window.open('https://linmoh.github.io/cv/cv.pdf', '_blank');
     return;
   }
 
@@ -76,7 +63,6 @@ const switchPage = (pageId) => {
 
 const routeToNavMap = {
   '/': 'home',
-  '/log': 'log',
   '/blog': 'blog'
 };
 
@@ -185,25 +171,6 @@ watch(() => route.path, (newPath) => {
 
 .nav-button:hover .nav-label {
   color: var(--text-main);
-}
-
-.sidebar-footer {
-  margin-top: auto;
-}
-
-.location {
-  font-size: 10px;
-  color: var(--text-sub);
-  letter-spacing: 1px;
-  margin-bottom: 4px;
-  font-family: var(--font-family-heading);
-}
-
-.bio {
-  font-size: 10px;
-  color: var(--text-sub);
-  letter-spacing: 0.5px;
-  font-family: var(--font-family-heading);
 }
 
 @media (max-width: 768px) {

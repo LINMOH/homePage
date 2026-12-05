@@ -10,24 +10,17 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount, computed, watch } from 'vue';
+import { ref, onMounted, computed, watch } from 'vue';
 import { currentLanguage, useLocaleContent } from '../locales';
 
 const { content } = useLocaleContent();
 
 const giscusContainer = ref(null);
-let themeObserver = null;
-
-// 获取当前主题
-const getCurrentTheme = () => {
-  return document.documentElement.getAttribute('data-theme') || 'light';
-};
 
 // 语言映射
 const giscusLang = computed(() => {
   return {
     zh: 'zh-CN',
-    jp: 'ja',
     en: 'en'
   }[currentLanguage.value] || 'en';
 });
@@ -50,7 +43,7 @@ const loadGiscus = () => {
     'data-mapping': 'url',
     'data-reactions-enabled': '1',
     'data-input-position': 'top',
-    'data-theme': getCurrentTheme() === 'dark' ? 'dark' : 'light',
+    'data-theme': 'light',
     'data-lang': giscusLang.value
   };
 
@@ -63,25 +56,11 @@ const loadGiscus = () => {
 
 onMounted(() => {
   loadGiscus();
-  
-  // 使用 MutationObserver 监听主题变化
-  themeObserver = new MutationObserver(() => {
-    loadGiscus();
-  });
-  
-  themeObserver.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['data-theme']
-  });
 });
 
 // 监听语言变化，重新加载 Giscus
 watch(currentLanguage, () => {
   loadGiscus();
-});
-
-onBeforeUnmount(() => {
-  themeObserver?.disconnect();
 });
 </script>
 
